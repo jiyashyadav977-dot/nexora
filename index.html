@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NEXORA explores the future of technology, artificial intelligence, science and sustainable innovation.">
+<title>NEXORA — Nature Meets Technology</title>
+<style>
+:root {
+  --green: #174b37;
+  --lime: #b8d89b;
+  --cream: #f6f7ef;
+  --ink: #182b22;
+  --muted: #718076;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Inter, Arial, sans-serif;
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 7%; background: rgba(246,247,239,.94);
+  position: sticky; top: 0; z-index: 10;
+  border-bottom: 1px solid #e4e9df; backdrop-filter: blur(12px);
+}
+.logo { font-size: 27px; font-weight: 900; letter-spacing: 2px; color: var(--green); }
+.logo span { color: #8cab70; }
+nav { display: flex; gap: 25px; align-items: center; }
+nav a { font-size: 14px; font-weight: 600; }
+nav a:hover { color: #71964e; }
+.menu { display: none; background: none; border: 0; font-size: 25px; }
+.hero {
+  padding: 90px 7% 75px; background: var(--green); color: white;
+  display: grid; grid-template-columns: 1.1fr .9fr; gap: 45px; align-items: center;
+}
+.eyebrow { color: var(--lime); text-transform: uppercase; letter-spacing: 3px; font-size: 12px; font-weight: 700; }
+.hero h1 { font-size: clamp(43px, 6vw, 76px); line-height: 1.06; margin: 20px 0; letter-spacing: -3px; }
+.hero p { color: #d5e4d8; max-width: 520px; font-size: 17px; }
+.cta {
+  display: inline-block; margin-top: 30px; padding: 14px 24px;
+  border-radius: 30px; background: var(--lime); color: var(--green); font-weight: 800;
+}
+.hero-art {
+  min-height: 330px; border-radius: 24px;
+  background: linear-gradient(145deg,#a7c88b,#365d45 65%,#193c30);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 125px; box-shadow: 0 25px 60px #102d2544;
+}
+main { max-width: 1250px; margin: auto; padding: 65px 6%; }
+.section-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 28px; gap: 15px; }
+.section-head h2 { font-size: 32px; letter-spacing: -1px; }
+.section-head p { color: var(--muted); }
+.search {
+  width: 100%; padding: 15px 18px; border: 1px solid #dce4d8;
+  background: white; border-radius: 12px; font-size: 15px; margin-bottom: 24px;
+  outline-color: #8cab70;
+}
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+.filter {
+  padding: 9px 17px; border: 1px solid #dce4d8; border-radius: 30px;
+  background: white; cursor: pointer; color: var(--green); font-weight: 600;
+}
+.filter.active, .filter:hover { background: var(--green); color: white; }
+.grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 23px; }
+.card {
+  background: white; border-radius: 18px; overflow: hidden;
+  border: 1px solid #e9ede5; transition: transform .25s, box-shadow .25s;
+}
+.card:hover { transform: translateY(-7px); box-shadow: 0 18px 35px #183c2418; }
+.card-art { height: 185px; display: grid; place-items: center; font-size: 66px; background: linear-gradient(135deg,#dce9ce,#a9c69a); }
+.card:nth-child(2) .card-art { background: linear-gradient(135deg,#d8e7df,#8eb5a1); }
+.card:nth-child(3) .card-art { background: linear-gradient(135deg,#e8e4ca,#b7bb82); }
+.card:nth-child(4) .card-art { background: linear-gradient(135deg,#d8e4e8,#91b5bd); }
+.card:nth-child(5) .card-art { background: linear-gradient(135deg,#e9dfd2,#c7a98d); }
+.card:nth-child(6) .card-art { background: linear-gradient(135deg,#dfe7d4,#a6b98d); }
+.card-body { padding: 23px; }
+.tag { color: #73945b; text-transform: uppercase; letter-spacing: 1.5px; font-size: 11px; font-weight: 800; }
+.card h3 { font-size: 21px; line-height: 1.3; margin: 10px 0; }
+.card p { color: var(--muted); font-size: 14px; }
+.read { display: inline-block; margin-top: 17px; color: var(--green); font-weight: 800; font-size: 13px; }
+.newsletter { background: #e7eddf; border-radius: 22px; padding: 45px; text-align: center; margin-top: 70px; }
+.newsletter h2 { font-size: 30px; margin-bottom: 10px; }
+.newsletter p { color: var(--muted); }
+footer { background: #153d2e; color: white; padding: 45px 7%; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+footer p { color: #c5d5c9; font-size: 13px; }
+.empty { display: none; color: var(--muted); padding: 25px 0; }
+@media(max-width:800px) {
+  .hero { grid-template-columns: 1fr; padding-top: 65px; }
+  .hero-art { min-height: 230px; }
+  .grid { grid-template-columns: repeat(2,1fr); }
+  nav { display: none; position: absolute; top: 70px; left: 0; right: 0; background: var(--cream); padding: 22px; flex-direction: column; }
+  nav.open { display: flex; }
+  .menu { display: block; }
+}
+@media(max-width:540px) {
+  .grid { grid-template-columns: 1fr; }
+  .section-head { align-items: start; flex-direction: column; }
+  .newsletter { padding: 30px 18px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#">NEX<span>O</span>RA.</a>
+  <button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+  <nav>
+    <a href="#">Home</a><a href="#articles">Explore</a>
+    <a href="#articles" data-category="AI">Artificial Intelligence</a>
+    <a href="#articles" data-category="Green Tech">Green Tech</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">The future, thoughtfully explored</div>
+    <h1>Where nature meets the next.</h1>
+    <p>Discover the ideas, breakthroughs and technologies shaping a smarter, more sustainable world.</p>
+    <a class="cta" href="#articles">Explore the latest stories ↗</a>
+  </div>
+  <div class="hero-art">🌿</div>
+</section>
+
+<main>
+  <section id="articles">
+    <div class="section-head">
+      <div><div class="eyebrow" style="color:#78985e">Curated perspectives</div><h2>Ideas shaping tomorrow.</h2></div>
+      <p>Knowledge for a changing world.</p>
+    </div>
+    <input id="search" class="search" type="search" placeholder="⌕  Search stories, topics and ideas...">
+    <div class="filters">
+      <button class="filter active" data-filter="All">All stories</button>
+      <button class="filter" data-filter="AI">AI</button>
+      <button class="filter" data-filter="Technology">Technology</button>
+      <button class="filter" data-filter="Green Tech">Green Tech</button>
+      <button class="filter" data-filter="Science">Science</button>
+    </div>
+    <div class="grid" id="grid">
+      <article class="card" data-category="AI">
+        <div class="card-art">🤖</div><div class="card-body">
+          <div class="tag">Artificial Intelligence</div>
+          <h3>AI Agents: The Next Evolution of Digital Work</h3>
+          <p>Explore how autonomous AI systems are changing the way people solve problems, create and work.</p>
+          <a class="read" href="https://www.anthropic.com/research" target="_blank" rel="noopener">Explore the research ↗</a>
+        </div>
+      </article>
+      <article class="card" data-category="Green Tech">
+        <div class="card-art">☀️</div><div class="card-body">
+          <div class="tag">Green Technology</div>
+          <h3>Can Solar Energy Power the Cities of Tomorrow?</h3>
+          <p>New approaches to solar power are opening possibilities for cleaner and more resilient cities.</p>
+          <a class="read" href="https://www.iea.org/energy-system/renewables/solar-pv" target="_blank" rel="noopener">Explore solar energy ↗</a>
+        </div>
+      </article>
+      <article class="card" data-category="Technology">
+        <div class="card-art">💻</div><div class="card-body">
+          <div class="tag">Technology</div>
+          <h3>How Quantum Computing Could Change Technology</h3>
+          <p>Discover the science behind a new computing approach and the problems it may help solve.</p>
+          <a class="read" href="https://quantum.ibm.com/" target="_blank" rel="noopener">Explore quantum computing ↗</a>
+        </div>
+      </article>
+      <article class="card" data-category="Science">
+        <div class="card-art">🔬</div><div class="card-body">
+          <div class="tag">Science & Innovation</div>
+          <h3>The New Frontiers of Space Exploration</h3>
+          <p>From lunar missions to distant worlds, science continues to expand our understanding of space.</p>
+          <a class="read" href="https://science.nasa.gov/" target="_blank" rel="noopener">Explore NASA science ↗</a>
+        </div>
+      </article>
+      <article class="card" data-category="Green Tech">
+        <div class="card-art">🌱</div><div class="card-body">
+          <div class="tag">Sustainability</div>
+          <h3>Could Smarter Buildings Reduce Energy Waste?</h3>
+          <p>Connected sensors and intelligent controls are helping buildings use resources more efficiently.</p>
+          <a class="read" href="https://www.energy.gov/eere/buildings" target="_blank" rel="noopener">Explore building innovation ↗</a>
+        </div>
+      </article>
+      <article class="card" data-category="Technology">
+        <div class="card-art">🛡️</div><div class="card-body">
+          <div class="tag">Digital Future</div>
+          <h3>Why Digital Privacy Matters More Than Ever</h3>
+          <p>Understand the choices and technologies that can help protect personal information online.</p>
+          <a class="read" href="https://www.eff.org/issues/privacy" target="_blank" rel="noopener">Explore digital privacy ↗</a>
+        </div>
+      </article>
+    </div>
+    <p id="empty" class="empty">No matching stories found. Try another search.</p>
+  </section>
+
+  <section class="newsletter">
+    <div class="eyebrow" style="color:#64854d">Stay curious</div>
+    <h2>A greener perspective on tomorrow.</h2>
+    <p>Explore thoughtful ideas at the intersection of nature, science and technology.</p>
+    <a class="cta" href="#articles">Discover more stories ↗</a>
+  </section>
+
+  <section id="about" style="padding-top:65px">
+    <div class="eyebrow" style="color:#78985e">Our purpose</div>
+    <h2 style="font-size:32px;margin:12px 0">Technology should move us forward — responsibly.</h2>
+    <p style="max-width:700px;color:#718076">NEXORA is an independent editorial concept exploring innovation, artificial intelligence, science and sustainable technology. Our goal is to make complex ideas easier to understand and inspire a more thoughtful future.</p>
+  </section>
+</main>
+<footer>
+  <div><div class="logo" style="color:white">NEXORA.</div><p>Nature. Technology. Possibility.</p></div>
+  <p>© 2026 NEXORA. An independent technology magazine concept.</p>
+</footer>
+<script>
+const search = document.getElementById('search');
+const cards = [...document.querySelectorAll('.card')];
+const buttons = [...document.querySelectorAll('.filter')];
+let active = 'All';
+function update() {
+  const term = search.value.toLowerCase();
+  let visible = 0;
+  cards.forEach(card => {
+    const matchesCategory = active === 'All' || card.dataset.category === active;
+    const matchesText = card.innerText.toLowerCase().includes(term);
+    card.style.display = matchesCategory && matchesText ? '' : 'none';
+    if (matchesCategory && matchesText) visible++;
+  });
+  document.getElementById('empty').style.display = visible ? 'none' : 'block';
+}
+buttons.forEach(button => button.addEventListener('click', () => {
+  active = button.dataset.filter;
+  buttons.forEach(b => b.classList.toggle('active', b === button));
+  update();
+}));
+search.addEventListener('input', update);
+document.querySelectorAll('nav [data-category]').forEach(link => link.addEventListener('click', () => {
+  active = link.dataset.category;
+  buttons.forEach(b => b.classList.toggle('active', b.dataset.filter === active));
+  update();
+}));
+</script>
+</body>
+</html>
